@@ -100,4 +100,4 @@ def migrate_users_file(conn, path):
             if get_user(conn, name) is None:
                 add_user(conn, name, password_hash)
                 added += 1
-    return added
+    return added 
