@@ -25,12 +25,13 @@ if search_text:
     df = search_records(conn, search_column, search_text)
    
 if not df.empty:
-    bottom = float(df["deaths"].min())
-    top = float(df["deaths"].max())
+    bottom = int(df["deaths"].min())
+    top = int(df["deaths"].max())
 
-    pick = st.slider ("Pick a range of deaths recorded", bottom, top, (bottom, top), step=1000)
-
-    df = df[df["deaths"].between(*pick)]
+# Slider is only shown if there are two different values
+    if bottom < top:
+        pick = st.slider ("Filter by number of COVID-19 deaths", bottom, top, (bottom, top), step=1)
+        df = df[df["deaths"].between(*pick)]
 
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
