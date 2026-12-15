@@ -16,6 +16,12 @@ def load_csv(conn, csv_path):
     df.to_sql(TABLE, conn, if_exists="replace", index=False)
     return len(df)
 
+def ensure_records(conn, csv_path):
+    """If the records table does not exist yet, fill it from the CSV file. Safe to call every time."""
+    cur = conn.cursor()
+    cur.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", (TABLE,))
+    if cur.fetchone() is None and csv_path.exists():
+        load_csv(conn, csv_path)
 
 def get_columns(conn):
     """The column names of the records table."""

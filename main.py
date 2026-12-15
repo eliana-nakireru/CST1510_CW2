@@ -1,6 +1,9 @@
+from pathlib import Path
+
 import streamlit as st
 
 from app_model.db import connect_database
+from app_model.records import ensure_records
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
@@ -10,6 +13,7 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+ensure_records(conn, Path(__file__).parent / "DATA" / "raw.csv")
 
 st.title("Eli's COVID-19 Data Platform")
 st.caption("Remember when COVID-19 was a global nightmare? Explore cases, deaths, recoveries and more by country and continent🌍.")
