@@ -14,7 +14,7 @@ RENAME = {
 KEEP = ["iso", "country", "continent","cases","deaths", "population", "active","recovered"]                         # the columns you want, e.g. ["country", "continent", "cases"]
 MUST_HAVE = ["cases", "continent"]                    # drop any row that is empty in these columns
 
-RAW_FILE = Path(r"C:\Users\Master\Downloads\Documents\CST1510_CW2_LAB\CST1510_CW2\DATA\raw.csv")
+RAW_FILE =  Path(__file__).parent / "DATA" / "raw.csv"
 
 # ---- The functions ----------------------------------------------------------
 
