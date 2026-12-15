@@ -4,6 +4,9 @@ This is a web app that allows registered users to explore COVID-19 information s
 
 **Data:** COVID-19 by country statistics API, https://disease.sh/v3/covid-19/countries
 
+
+**Deployed app:** https://elis-covid-platform.streamlit.app/
+
 ## Run it
 
 
