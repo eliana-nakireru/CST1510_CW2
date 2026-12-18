@@ -7,6 +7,7 @@ from app_model.records import ensure_records
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+from app_model.users import UserManager
 
 st.set_page_config(page_title="Eli's COVID-19 Data Platform", layout="wide")
 init_session()
@@ -14,6 +15,7 @@ init_session()
 conn = connect_database()
 create_user_table(conn)
 ensure_records(conn, Path(__file__).parent / "DATA" / "raw.csv")
+users = UserManager(conn)
 
 st.title("Eli's COVID-19 Data Platform")
 st.caption("Remember when COVID-19 was a global nightmare? Explore cases, deaths, recoveries and more by country and continent🌍.")
@@ -33,9 +35,9 @@ else:
             password = st.text_input("Password", type="password")
             submitted = st.form_submit_button("Log in")
         if submitted:
-            ok, message = login_user(conn, username, password)
+            ok, message = users.login(username, password)
             if ok:
-                user = get_user(conn, username.strip())
+                user = users.get(username)
                 log_in(user[1], user[3])          # the username and role stored in the database
                 st.rerun()
             else:
@@ -51,7 +53,7 @@ else:
             if new_password != confirm:
                 st.error("The two passwords do not match.")
             else:
-                ok, message = register_user(conn, new_name, new_password)
+                ok, message = users.register(new_name, new_password)
                 if ok:
                     st.success(message)
                 else:

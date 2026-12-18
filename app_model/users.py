@@ -101,3 +101,14 @@ def migrate_users_file(conn, path):
                 add_user(conn, name, password_hash)
                 added += 1
     return added 
+
+class UserManager:
+    """Users are registered and logged into the app with one database connection"""
+    def __init__(self, conn):
+        self.conn = conn
+    def register(self, username, password):
+        return register_user(self.conn, username, password)
+    def login(self, username, password):
+        return login_user(self.conn, username, password)
+    def get(self, username):
+        return get_user(self.conn, username.strip())
